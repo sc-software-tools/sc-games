@@ -23,7 +23,7 @@ nav.top a { margin-left: 18px; color: var(--text-2); text-decoration: none; font
 nav.top a:hover { color: var(--text); }
 .hero { padding-top: 64px; padding-bottom: 40px; text-align: center; }
 .hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 0 0 12px; }
-.hero p { color: var(--text-2); font-size: 20px; margin: 0 auto; max-width: 640px; }
+.hero p { color: var(--text-2); font-size: 20px; margin: 0 auto; max-width: 640px; text-wrap: balance; }
 .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; padding-top: 24px; padding-bottom: 56px; }
 .game { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .game-head { display: flex; gap: 16px; align-items: center; }
@@ -31,8 +31,8 @@ nav.top a:hover { color: var(--text); }
 .game h2 { margin: 0; font-size: 24px; line-height: 1.2; }
 .game .tag { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
 .game p { margin: 0; color: var(--text-2); }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); color: var(--text); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); color: var(--text); }
 .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
 .btn.primary:hover { filter: brightness(1.08); }
 section.band { background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 40px 0; }
@@ -44,4 +44,5 @@ section.band h2 { margin-top: 0; }
 footer.site { padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
 footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 footer.site a { color: var(--text-2); }
+@media (max-width: 420px) { .actions { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { nav.top a { margin: 0 14px 0 0; } .game-head img { width: 72px; height: 72px; border-radius: 16px; } }
