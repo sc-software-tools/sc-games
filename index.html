@@ -40,9 +40,10 @@
         <p class="tag">Endless downhill arcade skiing</p>
         <ul class="chips" aria-label="Highlights"><li>Free to play</li><li>40+ skins</li><li>One-thumb controls</li></ul>
         <p>Race down the mountain, dodge the trees, collect coins and unlock more than 40 skins. An optional purchase removes the ads.</p>
-        <a class="trailer" href="https://www.youtube.com/watch?v=li9arQ4Omzs" target="_blank" rel="noopener noreferrer">
+        <a class="trailer" data-vid="li9arQ4Omzs" href="https://www.youtube.com/watch?v=li9arQ4Omzs" target="_blank" rel="noopener noreferrer">
           <img src="./assets/trailer-pizza.jpg" alt="" width="480" height="270" loading="lazy"><span class="play" aria-hidden="true"></span><span class="trailer-label">Watch gameplay</span>
         </a>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=li9arQ4Omzs" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
         <a class="btn primary play-btn" href="https://play.google.com/store/apps/details?id=com.pizzafries.game" target="_blank" rel="noopener noreferrer"><span class="gp" aria-hidden="true">&#9654;</span> Get it on Google Play</a>
       </div>
     </article>
@@ -54,9 +55,10 @@
         <p class="tag">Cyberpunk monster battler</p>
         <ul class="chips" aria-label="Highlights"><li>Free to play</li><li>121 cyber-beasts</li><li>Online battles</li></ul>
         <p>Capture, splice and evolve 121 cyber-beasts, battle your way through the Neural Grid and take on its bosses, or battle other players online.</p>
-        <a class="trailer" href="https://www.youtube.com/watch?v=nZfjNIzlJWQ" target="_blank" rel="noopener noreferrer">
+        <a class="trailer" data-vid="nZfjNIzlJWQ" href="https://www.youtube.com/watch?v=nZfjNIzlJWQ" target="_blank" rel="noopener noreferrer">
           <img src="./assets/trailer-glitch.jpg" alt="" width="480" height="270" loading="lazy"><span class="play" aria-hidden="true"></span><span class="trailer-label">Watch the trailer</span>
         </a>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=nZfjNIzlJWQ" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
         <a class="btn primary play-btn" href="https://play.google.com/store/apps/details?id=com.glitchsplicer.neuralbattler" target="_blank" rel="noopener noreferrer"><span class="gp" aria-hidden="true">&#9654;</span> Get it on Google Play</a>
       </div>
     </article>
@@ -80,5 +82,19 @@
   <span>SC Games is part of SC Software &amp; Games.</span>
   <span><a href="https://apps.scsoftwarehq.com/" target="_blank" rel="noopener noreferrer">SC Software apps</a> · <a href="https://docs.scsoftwarehq.com/" target="_blank" rel="noopener noreferrer">SC Engineering Suite</a> · <a href="./privacy/">Privacy</a></span>
 </div></footer>
+<script>
+/* Trailers play here on the page (YouTube's privacy-enhanced player, loaded only when you press play). */
+document.querySelectorAll('.trailer[data-vid]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.vid + '?autoplay=1&rel=0&playsinline=1';
+    f.title = (a.querySelector('.trailer-label') || {}).textContent || 'Trailer';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    var box = document.createElement('div'); box.className = 'trailer trailer--playing'; box.appendChild(f);
+    a.replaceWith(box);
+  });
+});
+</script>
 </body>
 </html>
