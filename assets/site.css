@@ -46,3 +46,61 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-cont
 footer.site a { color: var(--text-2); }
 @media (max-width: 420px) { .actions { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { nav.top a { margin: 0 14px 0 0; } .game-head img { width: 72px; height: 72px; border-radius: 16px; } }
+
+/* ---- Redesign, 12 Dec 2026: themed game cards, trailer previews, finger-sized everything ---- */
+header.site { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); }
+nav.top { display: flex; gap: 6px; }
+nav.top a { margin: 0; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; }
+nav.top a:hover, nav.top a[aria-current] { background: var(--surface-2); }
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -40px 0 0; z-index: -1; background: radial-gradient(50% 60% at 20% 30%, color-mix(in srgb, #38bdf8 30%, transparent), transparent 70%), radial-gradient(50% 60% at 80% 40%, color-mix(in srgb, #ec4899 30%, transparent), transparent 70%); animation: glow 16s ease-in-out infinite alternate; }
+@keyframes glow { to { transform: translateY(14px) scale(1.06); filter: hue-rotate(25deg); } }
+.eyebrow { margin: 0 0 8px !important; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 14px !important; background: linear-gradient(90deg, #38bdf8, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.games { gap: 22px; }
+.game { padding: 0; overflow: hidden; gap: 0; box-shadow: 0 14px 40px rgba(0,0,0,.18); }
+.game-art { position: relative; height: 150px; display: flex; align-items: flex-end; padding: 0 20px; }
+.game--pizza .game-art { background: radial-gradient(120% 90% at 85% 10%, #ffffff 0 8%, transparent 9%), radial-gradient(100% 80% at 20% 0%, #e0f2fe, transparent 60%), linear-gradient(160deg, #7dd3fc, #2563eb 60%, #1e3a8a); }
+.game--pizza .game-art::after { content: ""; position: absolute; inset: auto 0 0; height: 60px; background: linear-gradient(170deg, transparent 45%, #f8fafc 46%); }
+.game--glitch .game-art { background: repeating-linear-gradient(90deg, rgba(34,211,238,.18) 0 2px, transparent 2px 22px), repeating-linear-gradient(0deg, rgba(236,72,153,.18) 0 2px, transparent 2px 22px), linear-gradient(150deg, #0f0524, #4c1d95 55%, #be185d); }
+.game-icon { position: relative; z-index: 1; width: 104px; height: 104px; border-radius: 26px; margin-bottom: -40px; box-shadow: 0 10px 28px rgba(0,0,0,.35); border: 3px solid var(--surface); }
+.game-body { padding: 52px 22px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.game h2 { font-size: 26px; }
+.game .tag { margin-top: -8px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.game--pizza .chips li { border-color: color-mix(in srgb, #38bdf8 50%, var(--border)); }
+.game--glitch .chips li { border-color: color-mix(in srgb, #ec4899 50%, var(--border)); }
+.trailer { position: relative; display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
+.trailer img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.trailer:hover img { transform: scale(1.04); }
+.trailer .play { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
+.trailer .play::after { content: ""; position: absolute; left: 27px; top: 21px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
+.trailer-label { position: absolute; left: 12px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-weight: 700; font-size: 14px; }
+.btn { min-height: 52px; font-size: 17px; }
+.play-btn { width: 100%; margin-top: auto; }
+.game--pizza .play-btn { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+.game--glitch .play-btn { background: linear-gradient(135deg, #a855f7, #db2777); }
+.gp { font-size: 14px; }
+.btn.wide { width: 100%; margin-top: 8px; }
+.help p { margin-bottom: 0; }
+footer.site a { display: inline-flex; align-items: center; min-height: 44px; }
+.btn:active, .trailer:active { transform: scale(.98); }
+@media (max-width: 560px) {
+  header.site .wrap { padding-top: 8px; padding-bottom: 8px; }
+  .brand { font-size: 18px; }
+  nav.top { width: 100%; justify-content: space-between; }
+  nav.top a { flex: 1; justify-content: center; background: var(--surface); border: 1px solid var(--border); }
+  .hero { padding-top: 36px; padding-bottom: 20px; }
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 18px; }
+  .game-art { height: 130px; }
+  .game-icon { width: 88px; height: 88px; border-radius: 22px; }
+  footer.site .wrap { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } .trailer img { transition: none; } }
+.hero { overflow: hidden; }
+.hero::before { inset: 0; }
+.game--pizza .game-art::after { background: linear-gradient(170deg, transparent 45%, var(--surface) 46%); }
+.brand { min-height: 44px; }
+.doc a { padding: 6px 0; }
+.doc p:last-child > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
