@@ -38,7 +38,7 @@ nav.top a:hover { color: var(--text); }
 section.band { background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 40px 0; }
 section.band h2 { margin-top: 0; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-.doc { padding: 40px 0 64px; max-width: 760px; }
+.doc { padding: 40px 20px 64px; max-width: 760px; }
 .doc h1 { font-size: 36px; margin-bottom: 8px; }
 .doc h2 { margin-top: 32px; }
 footer.site { padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
