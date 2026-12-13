@@ -5,7 +5,7 @@
  "v": "4",
  "favicon_svg": "favicon.svg",
  "favicon_png": "favicon-32.png",
- "logo": "favicon.svg",
+ "logo": "assets/sc-games-icon-256.png",
  "og_image": "https://games.scsoftwarehq.com/assets/og.png",
  "body_class": "gm",
  "nav": [
