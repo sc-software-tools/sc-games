@@ -38,3 +38,4 @@
 }
 @media (max-width: 560px) { .game { padding: var(--sp-2); } .game-ctas .btn, .gm-hero .hero-ctas .btn { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { .gm-card { animation: none; } }
+.gm { --glow-a: 168, 85, 247; --glow-b: 236, 72, 153; --glow-c: 251, 146, 60; }
