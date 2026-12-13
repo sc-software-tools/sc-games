@@ -1,0 +1,156 @@
+{
+ "name": "SC Games",
+ "family": "games",
+ "url": "https://games.scsoftwarehq.com/",
+ "v": "1",
+ "favicon_svg": "favicon.svg",
+ "favicon_png": "favicon-32.png",
+ "logo": "favicon.svg",
+ "og_image": "https://games.scsoftwarehq.com/assets/og.png",
+ "body_class": "gm",
+ "nav": [
+  [
+   "Games",
+   "{base}#games"
+  ],
+  [
+   "Support",
+   "{base}#support"
+  ],
+  [
+   "Privacy",
+   "{base}privacy/"
+  ]
+ ],
+ "footer": [
+  {
+   "title": "Games",
+   "links": [
+    [
+     "Pizza & Fries",
+     "https://play.google.com/store/apps/details?id=com.pizzafries.game"
+    ],
+    [
+     "Glitch Splicer",
+     "https://play.google.com/store/apps/details?id=com.glitchsplicer.neuralbattler"
+    ],
+    [
+     "YouTube",
+     "https://www.youtube.com/@SCGamesStudio"
+    ]
+   ]
+  },
+  {
+   "title": "Help",
+   "links": [
+    [
+     "Email support",
+     "mailto:support@scsoftwarehq.com"
+    ],
+    [
+     "Privacy",
+     "{base}privacy/"
+    ]
+   ]
+  },
+  {
+   "title": "SC Software",
+   "links": [
+    [
+     "Home",
+     "https://scsoftwarehq.com/"
+    ],
+    [
+     "Apps",
+     "https://apps.scsoftwarehq.com/"
+    ],
+    [
+     "Jira apps",
+     "https://docs.scsoftwarehq.com/"
+    ]
+   ]
+  }
+ ],
+ "foot_text": "SC Games is part of SC Software.",
+ "legal": "&copy; 2026 SC Software. Google Play and the Google Play logo are trademarks of Google LLC.",
+ "head_extra": [
+  "<meta name=\"msvalidate.01\" content=\"373A2DD98340C6C5D9C2436596B910EB\">"
+ ],
+ "not_found_links": [
+  [
+   "SC Games home",
+   "/"
+  ],
+  [
+   "Pizza & Fries",
+   "/#games"
+  ],
+  [
+   "Glitch Splicer",
+   "/#games"
+  ],
+  [
+   "SC Software",
+   "https://scsoftwarehq.com/"
+  ]
+ ],
+ "pages": [
+  {
+   "out": "index.html",
+   "path": "",
+   "kind": "home",
+   "home": true,
+   "content": "home.html",
+   "title": "SC Games: Pizza & Fries and Glitch Splicer",
+   "desc": "Pizza & Fries: Alpine Escape and Glitch Splicer: Neural Battler, free on Google Play.",
+   "body_class": "home"
+  },
+  {
+   "out": "privacy/index.html",
+   "path": "privacy/",
+   "kind": "doc",
+   "base": "../",
+   "content": "privacy.html",
+   "title": "Privacy | SC Games",
+   "desc": "Privacy for SC Games: each game has its own policy.",
+   "eyebrow": "Privacy",
+   "h1": "Privacy",
+   "lead": "SC Games is part of SC Software, the trading name of Martin Wright, a sole trader in the United Kingdom. Each game has its own privacy policy, because each works differently. For all of SC Software's websites and products in one place, see <a href=\"https://scsoftwarehq.com/privacy/\">scsoftwarehq.com/privacy</a>."
+  },
+  {
+   "out": "privacy/glitch-splicer/index.html",
+   "path": "privacy/glitch-splicer/",
+   "kind": "doc",
+   "toc": true,
+   "base": "../../",
+   "content": "privacy-glitch-splicer.html",
+   "title": "Glitch Splicer privacy policy | SC Games",
+   "desc": "How Glitch Splicer: Neural Battler handles your data.",
+   "eyebrow": "Privacy",
+   "h1": "Glitch Splicer: Neural Battler privacy policy",
+   "lead": "<small>Effective 12 December 2026</small>"
+  },
+  {
+   "out": "privacy/pizza-and-fries/index.html",
+   "path": "privacy/pizza-and-fries/",
+   "kind": "doc",
+   "toc": true,
+   "base": "../../",
+   "content": "privacy-pizza-and-fries.html",
+   "title": "Pizza & Fries privacy policy | SC Games",
+   "desc": "How Pizza & Fries: Alpine Escape handles your data.",
+   "eyebrow": "Privacy",
+   "h1": "Pizza &amp; Fries: Alpine Escape privacy policy",
+   "lead": "<small>Effective 12 December 2026</small>"
+  },
+  {
+   "out": "404.html",
+   "path": "404.html",
+   "kind": "404",
+   "title": "Page not found | SC Games",
+   "desc": "This page could not be found.",
+   "robots": "noindex",
+   "base": "/"
+  }
+ ]
+}

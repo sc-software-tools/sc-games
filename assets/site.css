@@ -1,119 +1,40 @@
-:root {
-  --bg: #120a1f; --surface: #1d1230; --surface-2: #261840; --text: #f4eefc; --text-2: #c9bde0; --muted: #a596c2;
-  --accent: #c084fc; --accent-2: #f472b6; --border: #3a2a57; --focus: #f9a8d4;
-  color-scheme: dark;
+/* games.scsoftwarehq.com: SC Games. Shared design system in sc.css; this file adds the purple studio identity and
+   each game's own colour (warm orange for Pizza & Fries, neon pink for Glitch Splicer). */
+.gm { --brand: #a855f7; --brand-ink: #ffffff; }
+@media (prefers-color-scheme: light) { .gm { --brand: #7c3aed; } }
+.gm .btn--primary { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; }
+.gm-hero { padding-block: clamp(48px, 7vw, 110px) var(--sp-3); }
+.gm-hero::before { background: radial-gradient(40% 55% at 15% 30%, rgba(168,85,247,.3), transparent 70%), radial-gradient(35% 50% at 85% 25%, rgba(236,72,153,.22), transparent 70%), radial-gradient(30% 45% at 60% 90%, rgba(251,146,60,.16), transparent 70%); }
+.gm-hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--sp-3); align-items: center; }
+.gm-hero h1 { font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.2rem); letter-spacing: -.035em; }
+.gm-hero h1 em { font-style: normal; background: linear-gradient(90deg, #a855f7, #ec4899 55%, #fb923c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gm-hero .lead { margin: var(--sp-2) 0 var(--sp-3); }
+.gm-stage { position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: center; }
+.gm-card { position: absolute; width: 58%; border-radius: 24%; box-shadow: 0 30px 70px rgba(0,0,0,.45); animation: float 8s ease-in-out infinite; }
+.gm-card--a { left: 0; top: 8%; transform: rotate(-8deg); box-shadow: 0 30px 70px rgba(251,146,60,.35); }
+.gm-card--b { right: 0; bottom: 4%; transform: rotate(7deg); animation-delay: -4s; box-shadow: 0 30px 70px rgba(236,72,153,.4); }
+@keyframes float { 50% { translate: 0 -14px; } }
+.gm-games { display: grid; gap: var(--sp-3); }
+.game { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--sp-3); align-items: center; padding: var(--sp-3); border-radius: calc(var(--radius) + 6px);
+  background: radial-gradient(70% 90% at 0% 0%, rgba(var(--app), .2), transparent 60%), var(--surface); border: 1px solid rgba(var(--app), .35); }
+.game--flip .game-media { order: 2; }
+.game-media .video-frame { border-radius: var(--radius); box-shadow: 0 24px 50px rgba(0,0,0,.4), 0 0 0 1px rgba(var(--app), .3); }
+.game-media .video-title { margin-top: 10px; }
+.game-id { display: flex; align-items: center; gap: 16px; margin-bottom: var(--sp-2); }
+.game-id img { width: clamp(64px, 5vw + 36px, 92px); height: auto; border-radius: 24%; box-shadow: 0 14px 34px rgba(var(--app), .4); }
+.game h2 { font-size: var(--fs-3); }
+.game-tag { margin: 6px 0 0; color: rgb(var(--app)); font-weight: 800; }
+.game-copy > p { color: var(--text-2); font-size: var(--fs-1); }
+.game-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--sp-2) 0; padding: 0; list-style: none; }
+.game-chips li { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(var(--app), .14); color: rgb(var(--app)); font-weight: 800; font-size: 14px; }
+.game-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.game .btn--primary { background: linear-gradient(135deg, rgb(var(--app)), color-mix(in srgb, rgb(var(--app)) 65%, #a855f7)); color: #0b0612; }
+.gm .help-card { background: radial-gradient(70% 90% at 100% 0%, rgba(168,85,247,.16), transparent 70%), var(--surface); }
+.gm .help-card i { background: rgba(168,85,247,.16); }
+@media (max-width: 900px) {
+  .gm-hero__grid, .game { grid-template-columns: 1fr; }
+  .gm-stage { max-width: 300px; order: -1; }
+  .game--flip .game-media { order: 0; }
 }
-@media (prefers-color-scheme: light) {
-  :root { --bg: #faf7ff; --surface: #ffffff; --surface-2: #f3ecff; --text: #1d1230; --text-2: #4a3b66; --muted: #5f5079;
-    --accent: #7c3aed; --accent-2: #be185d; --border: #e4d8f7; --focus: #7c3aed; color-scheme: light; }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 8px; }
-.skip:focus { left: 16px; z-index: 10; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-header.site { border-bottom: 1px solid var(--border); }
-header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 20px; }
-.brand img { width: 36px; height: 36px; border-radius: 9px; }
-nav.top a { margin-left: 18px; color: var(--text-2); text-decoration: none; font-weight: 600; }
-nav.top a:hover { color: var(--text); }
-.hero { padding-top: 64px; padding-bottom: 40px; text-align: center; }
-.hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 0 0 12px; }
-.hero p { color: var(--text-2); font-size: 20px; margin: 0 auto; max-width: 640px; text-wrap: balance; }
-.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; padding-top: 24px; padding-bottom: 56px; }
-.game { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-.game-head { display: flex; gap: 16px; align-items: center; }
-.game-head img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
-.game h2 { margin: 0; font-size: 24px; line-height: 1.2; }
-.game .tag { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
-.game p { margin: 0; color: var(--text-2); }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
-.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); color: var(--text); }
-.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
-.btn.primary:hover { filter: brightness(1.08); }
-section.band { background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 40px 0; }
-section.band h2 { margin-top: 0; }
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-.doc { padding: 40px 20px 64px; max-width: 760px; }
-.doc h1 { font-size: 36px; margin-bottom: 8px; }
-.doc h2 { margin-top: 32px; }
-footer.site { padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
-footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
-footer.site a { color: var(--text-2); }
-@media (max-width: 420px) { .actions { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { nav.top a { margin: 0 14px 0 0; } .game-head img { width: 72px; height: 72px; border-radius: 16px; } }
-
-/* ---- Redesign, 12 Dec 2026: themed game cards, trailer previews, finger-sized everything ---- */
-header.site { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); }
-nav.top { display: flex; gap: 6px; }
-nav.top a { margin: 0; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; }
-nav.top a:hover, nav.top a[aria-current] { background: var(--surface-2); }
-.hero { position: relative; isolation: isolate; }
-.hero::before { content: ""; position: absolute; inset: -40px 0 0; z-index: -1; background: radial-gradient(50% 60% at 20% 30%, color-mix(in srgb, #38bdf8 30%, transparent), transparent 70%), radial-gradient(50% 60% at 80% 40%, color-mix(in srgb, #ec4899 30%, transparent), transparent 70%); animation: glow 16s ease-in-out infinite alternate; }
-@keyframes glow { to { transform: translateY(14px) scale(1.06); filter: hue-rotate(25deg); } }
-.eyebrow { margin: 0 0 8px !important; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 14px !important; background: linear-gradient(90deg, #38bdf8, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
-.games { gap: 22px; }
-.game { padding: 0; overflow: hidden; gap: 0; box-shadow: 0 14px 40px rgba(0,0,0,.18); }
-.game-art { position: relative; height: 150px; display: flex; align-items: flex-end; padding: 0 20px; }
-.game--pizza .game-art { background: radial-gradient(120% 90% at 85% 10%, #ffffff 0 8%, transparent 9%), radial-gradient(100% 80% at 20% 0%, #e0f2fe, transparent 60%), linear-gradient(160deg, #7dd3fc, #2563eb 60%, #1e3a8a); }
-.game--pizza .game-art::after { content: ""; position: absolute; inset: auto 0 0; height: 60px; background: linear-gradient(170deg, transparent 45%, #f8fafc 46%); }
-.game--glitch .game-art { background: repeating-linear-gradient(90deg, rgba(34,211,238,.18) 0 2px, transparent 2px 22px), repeating-linear-gradient(0deg, rgba(236,72,153,.18) 0 2px, transparent 2px 22px), linear-gradient(150deg, #0f0524, #4c1d95 55%, #be185d); }
-.game-icon { position: relative; z-index: 1; width: 104px; height: 104px; border-radius: 26px; margin-bottom: -40px; box-shadow: 0 10px 28px rgba(0,0,0,.35); border: 3px solid var(--surface); }
-.game-body { padding: 52px 22px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.game h2 { font-size: 26px; }
-.game .tag { margin-top: -8px; }
-.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-.game--pizza .chips li { border-color: color-mix(in srgb, #38bdf8 50%, var(--border)); }
-.game--glitch .chips li { border-color: color-mix(in srgb, #ec4899 50%, var(--border)); }
-.trailer { position: relative; display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
-.trailer img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
-.trailer:hover img { transform: scale(1.04); }
-.trailer .play { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
-.trailer .play::after { content: ""; position: absolute; left: 27px; top: 21px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
-.trailer-label { position: absolute; left: 12px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-weight: 700; font-size: 14px; }
-.btn { min-height: 52px; font-size: 17px; }
-.play-btn { width: 100%; margin-top: auto; }
-.game--pizza .play-btn { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
-.game--glitch .play-btn { background: linear-gradient(135deg, #a855f7, #db2777); }
-.gp { font-size: 14px; }
-.btn.wide { width: 100%; margin-top: 8px; }
-.help p { margin-bottom: 0; }
-footer.site a { display: inline-flex; align-items: center; min-height: 44px; }
-.btn:active, .trailer:active { transform: scale(.98); }
-@media (max-width: 560px) {
-  header.site .wrap { padding-top: 8px; padding-bottom: 8px; }
-  .brand { font-size: 18px; }
-  nav.top { width: 100%; justify-content: space-between; }
-  nav.top a { flex: 1; justify-content: center; background: var(--surface); border: 1px solid var(--border); }
-  .hero { padding-top: 36px; padding-bottom: 20px; }
-  .hero h1 { font-size: 32px; }
-  .hero p { font-size: 18px; }
-  .game-art { height: 130px; }
-  .game-icon { width: 88px; height: 88px; border-radius: 22px; }
-  footer.site .wrap { flex-direction: column; }
-}
-@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } .trailer img { transition: none; } }
-.hero { overflow: hidden; }
-.hero::before { inset: 0; }
-.game--pizza .game-art::after { background: linear-gradient(170deg, transparent 45%, var(--surface) 46%); }
-.brand { min-height: 44px; }
-.doc a { padding: 6px 0; }
-.doc p:last-child > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
-/* Even columns: both help blocks are the same height and their buttons line up at the bottom. */
-section.band .cols { align-items: stretch; }
-.help { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
-.help h2 { margin: 0; }
-.help p { margin: 0; flex: 1; }
-.help .btn.wide { margin-top: 4px; }
-.trailer--playing iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.yt-link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: -8px; font-weight: 700; font-size: 15px; }
-/* Fluid sizing: text and spacing scale smoothly with the screen. */
-body { font-size: clamp(16px, 15px + 0.35vw, 19px); }
-.wrap { padding-inline: clamp(16px, 4vw, 40px); }
-.game h2 { font-size: clamp(22px, 18px + 0.9vw, 30px); }
-.hero h1 { font-size: clamp(30px, 22px + 3vw, 56px); }
+@media (max-width: 560px) { .game { padding: var(--sp-2); } .game-ctas .btn, .gm-hero .hero-ctas .btn { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .gm-card { animation: none; } }
