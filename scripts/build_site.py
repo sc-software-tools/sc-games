@@ -70,7 +70,7 @@ def page(p):
 <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{CFG["url"]}{p["path"]}">
 {icons}
-<link rel="apple-touch-icon" href="{b}apple-touch-icon.png">
+<link rel="apple-touch-icon" href="{b}apple-touch-icon.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(p["title"])}">
 <meta property="og:description" content="{E(p["desc"])}">
