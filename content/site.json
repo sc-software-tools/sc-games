@@ -128,7 +128,8 @@
    "desc": "How Glitch Splicer: Neural Battler handles your data.",
    "eyebrow": "Privacy",
    "h1": "Glitch Splicer: Neural Battler privacy policy",
-   "lead": "<small>Effective 12 December 2026</small>"
+   "lead": "<small>Effective 12 December 2026</small>",
+   "favicon": "assets/glitch-splicer-icon.png"
   },
   {
    "out": "privacy/pizza-and-fries/index.html",
@@ -141,7 +142,8 @@
    "desc": "How Pizza & Fries: Alpine Escape handles your data.",
    "eyebrow": "Privacy",
    "h1": "Pizza &amp; Fries: Alpine Escape privacy policy",
-   "lead": "<small>Effective 12 December 2026</small>"
+   "lead": "<small>Effective 12 December 2026</small>",
+   "favicon": "assets/pizza-and-fries-icon.png"
   },
   {
    "out": "404.html",

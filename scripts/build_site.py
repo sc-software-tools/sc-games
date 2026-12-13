@@ -52,6 +52,12 @@ def page(p):
     small = " <small>%s</small>" % E(CFG["name_small"]) if CFG.get("name_small") else ""
     home = b or "./"
     extra_head = "\n".join(CFG.get("head_extra", [])) if p.get("home") else ""
+    # A page about one product shows that product's icon in the browser tab; every other page shows the site icon.
+    if p.get("favicon"):
+        icons = f'<link rel="icon" href="{b}{p["favicon"]}" type="image/png">'
+    else:
+        icons = (f'<link rel="icon" href="{b}{CFG["favicon_svg"]}" type="image/svg+xml">\n'
+                 f'<link rel="icon" href="{b}{CFG["favicon_png"]}" sizes="32x32" type="image/png">')
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -63,8 +69,7 @@ def page(p):
 <meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{CFG["url"]}{p["path"]}">
-<link rel="icon" href="{b}{CFG["favicon_svg"]}" type="image/svg+xml">
-<link rel="icon" href="{b}{CFG["favicon_png"]}" sizes="32x32" type="image/png">
+{icons}
 <link rel="apple-touch-icon" href="{b}apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(p["title"])}">
