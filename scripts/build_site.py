@@ -94,7 +94,7 @@ def page(p):
 {extra_head}
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "d86223512b7c4da28629d92f74abe2d7"}}'></script>
 </head>
-<body class="{CFG["body_class"]} {p.get("body_class", "")}">
+<body class="{CFG["body_class"]} {p.get("body_class", "") or "calm"}">
 {family_bar()}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
@@ -117,6 +117,9 @@ def page(p):
   </div>
 </footer>
 <script src="{b}assets/sc.js?v={CFG["v"]}"></script>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<canvas class="field" aria-hidden="true"></canvas>
+<script src="{b}assets/fx.js?v={CFG["v"]}"></script>
 </body>
 </html>
 '''
